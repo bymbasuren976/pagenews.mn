@@ -43,7 +43,7 @@ class CategoryAdminController extends Controller
             'parent_id' => 'nullable|exists:categories,id',
             'order' => 'nullable|integer',
             'is_active' => 'boolean',
-            'template' => 'nullable|in:default,sport,business,magazine,grid,health',
+            'template' => 'nullable|in:default,sport,business,magazine,grid,health,news',
             'color' => 'nullable|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
         
@@ -79,7 +79,7 @@ class CategoryAdminController extends Controller
             'parent_id' => 'nullable|exists:categories,id',
             'order' => 'nullable|integer',
             'is_active' => 'boolean',
-            'template' => 'nullable|in:default,sport,business,magazine,grid,health',
+            'template' => 'nullable|in:default,sport,business,magazine,grid,health,news',
             'color' => 'nullable|regex:/^#[0-9A-Fa-f]{6}$/',
         ]);
         

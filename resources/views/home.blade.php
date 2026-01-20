@@ -4,17 +4,15 @@
 
 @section('content')
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Reith+Serif:wght@400;700&family=Reith+Sans:wght@400;500;700&display=swap');
-    
     .bbc-container {
         max-width: 1280px;
         margin: 0 auto;
         padding: 1rem;
-        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-family: ReithSans, Helvetica, Arial, sans-serif;
     }
     .bbc-top-section {
         display: grid;
-        grid-template-columns: 320px 1fr 340px;
+        grid-template-columns: 300px 1.4fr 310px;
         gap: 1rem;
         margin-bottom: 2rem;
         align-items: start;
@@ -31,9 +29,16 @@
         color: inherit;
         display: block;
         flex: 1;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .bbc-left-article:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
     }
     .bbc-left-article:hover .bbc-left-title {
-        color: #bb1919;
+        color: #000000;
+        text-decoration: underline;
     }
     .bbc-left-image {
         width: 100%;
@@ -46,7 +51,7 @@
         font-weight: bold;
         line-height: 1.3;
         margin-bottom: 0.5rem;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: ReithSerif, Georgia, serif;
         transition: color 0.2s;
     }
     .bbc-left-excerpt {
@@ -70,7 +75,7 @@
     }
     .bbc-center-image {
         width: 100%;
-        height: 420px;
+        height: 450px;
         object-fit: cover;
     }
     .bbc-live-label {
@@ -103,17 +108,18 @@
         padding: 1rem 0;
     }
     .bbc-center-title {
-        font-size: 2rem;
+        font-size: 2.25rem;
         font-weight: bold;
         line-height: 1.2;
         margin-bottom: 0.75rem;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: ReithSerif, Georgia, serif;
     }
     .bbc-center-article:hover .bbc-center-title {
-        color: #bb1919;
+        color: #000000;
+        text-decoration: underline;
     }
     .bbc-center-excerpt {
-        font-size: 1rem;
+        font-size: 1.05rem;
         color: #3f3f42;
         line-height: 1.5;
         margin-bottom: 0.5rem;
@@ -171,14 +177,15 @@
         padding-top: 0;
     }
     .bbc-right-article:hover .bbc-right-title {
-        color: #bb1919;
+        color: #000000;
+        text-decoration: underline;
     }
     .bbc-right-title {
         font-size: 1.1rem;
         font-weight: bold;
         line-height: 1.3;
         margin-bottom: 0.5rem;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: ReithSerif, Georgia, serif;
         transition: color 0.2s;
     }
     .bbc-right-excerpt {
@@ -203,7 +210,7 @@
         font-size: 1.5rem;
         font-weight: bold;
         margin-bottom: 1.5rem;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: ReithSerif, Georgia, serif;
         color: #000000;
     }
     .bbc-bottom-grid {
@@ -461,7 +468,8 @@
         display: block;
     }
     .bbc-bottom-article:hover .bbc-bottom-title {
-        color: #bb1919;
+        color: #000000;
+        text-decoration: underline;
     }
     .bbc-bottom-image {
         width: 100%;
@@ -474,7 +482,7 @@
         font-weight: bold;
         line-height: 1.3;
         margin-bottom: 0.5rem;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: ReithSerif, Georgia, serif;
         transition: color 0.2s;
     }
     .bbc-bottom-excerpt {
@@ -554,16 +562,7 @@
                     </div>
                 </a>
                 
-                <!-- Related Links Below Main Article -->
-                <div class="bbc-related-links">
-                    <ul>
-                        @foreach($latestArticles->skip(7)->take(2) as $relatedArticle)
-                            <li>
-                                <a href="{{ route('article.show', $relatedArticle->slug) }}">{{ $relatedArticle->title }}</a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
+
             </div>
 
             <!-- Right Column - Text Only Articles -->
@@ -586,7 +585,7 @@
 
     <!-- Bottom News Grid -->
     <div class="bbc-bottom-section">
-        <h2 class="bbc-bottom-heading">Зөвхөн PageNews.mn-аас</h2>
+        <h2 class="bbc-bottom-heading">Сүүлийн үеийн мэдээ</h2>
         <div class="bbc-bottom-grid">
             @foreach($latestArticles->skip(5)->take(2) as $article)
                 <article>

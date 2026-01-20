@@ -162,45 +162,145 @@
     }
     
     .newsmnstyle-article-body {
-        font-size: 17px;
-        line-height: 1.8;
+        font-size: 18px;
+        line-height: 1.9;
         color: #2c3e50;
-        font-family: Georgia, 'Times New Roman', serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        letter-spacing: 0.01em;
+        word-spacing: 0.05em;
     }
     
     .newsmnstyle-article-body p {
-        margin-bottom: 24px;
+        margin-bottom: 28px;
+        text-align: justify;
+        text-justify: inter-word;
     }
     
     .newsmnstyle-article-body p:first-of-type {
-        font-size: 19px;
-        line-height: 1.7;
+        font-size: 21px;
+        line-height: 1.8;
         color: #1a1a1a;
+        font-weight: 400;
+        margin-bottom: 32px;
+    }
+    
+    .newsmnstyle-article-body p:first-of-type::first-letter {
+        font-size: 3.5em;
+        line-height: 0.8;
+        float: left;
+        margin: 0.1em 0.15em 0 0;
+        font-weight: 700;
+        color: #e31e24;
     }
     
     .newsmnstyle-article-body blockquote {
+        position: relative;
         margin: 35px 0;
-        padding: 25px 30px;
+        padding: 40px 50px;
         background: #f8f9fa;
         border-left: 5px solid #e31e24;
         font-style: italic;
         font-size: 18px;
-        color: #555;
+        line-height: 1.8;
+        color: #2c3e50;
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
     
+    .newsmnstyle-article-body blockquote:before {
+        content: '"';
+        font-size: 80px;
+        position: absolute;
+        left: 15px;
+        top: 0px;
+        color: #e31e24;
+        font-family: Georgia, serif;
+        opacity: 0.2;
+        line-height: 1;
+    }
+    
+    .newsmnstyle-article-body blockquote:after {
+        content: '"';
+        font-size: 80px;
+        position: absolute;
+        right: 15px;
+        bottom: -20px;
+        color: #e31e24;
+        font-family: Georgia, serif;
+        opacity: 0.2;
+        line-height: 1;
+    }
+    
     .newsmnstyle-article-body h2 {
-        font-size: 28px;
+        font-size: 30px;
         font-weight: 700;
-        margin: 40px 0 20px 0;
+        margin: 48px 0 24px 0;
         color: #1a1a1a;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
     }
     
     .newsmnstyle-article-body h3 {
         font-size: 24px;
         font-weight: 600;
-        margin: 35px 0 18px 0;
+        margin: 40px 0 20px 0;
         color: #2c3e50;
+        line-height: 1.4;
+    }
+    
+    .newsmnstyle-article-body h4 {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 32px 0 16px 0;
+        color: #34495e;
+    }
+    
+    .newsmnstyle-article-body ul,
+    .newsmnstyle-article-body ol {
+        margin: 24px 0;
+        padding-left: 30px;
+        line-height: 1.9;
+    }
+    
+    .newsmnstyle-article-body li {
+        margin-bottom: 12px;
+        padding-left: 8px;
+    }
+    
+    .newsmnstyle-article-body strong {
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+    
+    .newsmnstyle-article-body em {
+        font-style: italic;
+        color: #555;
+    }
+    
+    .newsmnstyle-article-body a {
+        color: #e31e24;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(227, 30, 36, 0.3);
+        transition: all 0.2s ease;
+    }
+    
+    .newsmnstyle-article-body a:hover {
+        color: #c41820;
+        border-bottom-color: #c41820;
+    }
+    
+    .newsmnstyle-article-body img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 32px auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .newsmnstyle-article-body hr {
+        border: none;
+        border-top: 2px solid #e0e0e0;
+        margin: 40px 0;
     }
     
     /* Tags */
@@ -786,7 +886,7 @@
         @if($article->tags->count() > 0)
             <div class="newsmnstyle-tags">
                 @foreach($article->tags as $tag)
-                    <a href="#" class="newsmnstyle-tag">#{{ $tag->name }}</a>
+                    <a href="{{ route('tag.show', $tag->slug) }}" class="newsmnstyle-tag">#{{ $tag->name }}</a>
                 @endforeach
             </div>
         @endif

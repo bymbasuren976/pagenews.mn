@@ -600,6 +600,16 @@
         .choices[data-type*=select-multiple] .choices__button {
             background-image: url("data:image/svg+xml,%3Csvg width='10' height='10' viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l8 8M9 1L1 9' stroke='white' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
         }
+        
+        /* Hide TinyMCE branding and trial messages */
+        .tox-promotion,
+        .tox-statusbar__branding,
+        .tox-notification--warning,
+        .tox-notification--info,
+        a[href*="tiny.cloud"],
+        a[href*="upgrade"] {
+            display: none !important;
+        }
     </style>
     
     @stack('styles')

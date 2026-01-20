@@ -14,7 +14,7 @@ class HomeController extends Controller
         $featuredArticles = Article::published()
             ->with(['category', 'author'])
             ->latest('published_at')
-            ->take(7)
+            ->take(8)
             ->get();
 
         // Get more latest articles for the grid section

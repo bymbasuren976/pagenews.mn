@@ -89,7 +89,8 @@
     }
     
     .bbc-article-title:hover {
-        color: #bb1919;
+        color: #000000;
+        text-decoration: underline;
     }
     
     .bbc-article-excerpt {

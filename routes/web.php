@@ -20,6 +20,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/article/{slug}', [ArticleController::class, 'show'])->name('article.show');
 Route::post('/article/{slug}/comment', [ArticleController::class, 'storeComment'])->name('article.comment');
 Route::get('/category/{slug}', [CategoryController::class, 'show'])->name('category.show');
+Route::get('/tag/{slug}', [App\Http\Controllers\TagController::class, 'show'])->name('tag.show');
 
 // Custom Admin Routes
 Route::prefix('admin')->name('admin.')->group(function () {

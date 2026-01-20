@@ -15,15 +15,97 @@ class ArticleAdminController extends Controller
     /**
      * Display a listing of articles
      */
-    public function index()
+    public function index(Request $request)
     {
         abort_unless(Auth::user()->hasPermission('browse_articles'), 403, 'Танд энэ хуудсыг харах эрх байхгүй байна.');
         
-        $articles = Article::with(['category', 'author', 'tags'])
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $query = Article::with(['category.parent', 'author', 'tags']);
         
-        return view('admin.articles.index', compact('articles'));
+        // Search functionality
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('title', 'like', '%' . $search . '%')
+                  ->orWhere('excerpt', 'like', '%' . $search . '%')
+                  ->orWhere('content', 'like', '%' . $search . '%');
+            });
+        }
+        
+        // Filter by parent category
+        if ($request->filled('parent_category')) {
+            $query->whereHas('category', function($q) use ($request) {
+                $q->where('parent_id', $request->parent_category)
+                  ->orWhere('id', $request->parent_category);
+            });
+        }
+        
+        // Filter by subcategory
+        if ($request->filled('category')) {
+            $query->where('category_id', $request->category);
+        }
+        
+        // Filter by status
+        if ($request->filled('status')) {
+            $query->where('is_published', $request->status === 'published');
+        }
+        
+        // Filter by date range
+        if ($request->filled('start_date')) {
+            $query->whereDate('created_at', '>=', $request->start_date);
+        }
+        
+        if ($request->filled('end_date')) {
+            $query->whereDate('created_at', '<=', $request->end_date);
+        }
+        
+        // Filter by author
+        if ($request->filled('author')) {
+            $query->where('author_id', $request->author);
+        }
+        
+        // Filter by tags
+        if ($request->filled('tags')) {
+            $query->whereHas('tags', function($q) use ($request) {
+                $q->whereIn('tags.id', $request->tags);
+            });
+        }
+        
+        // Sorting
+        $sortField = $request->get('sort', 'created_at');
+        $sortDirection = $request->get('direction', 'desc');
+        
+        switch ($sortField) {
+            case 'title':
+                $query->orderBy('title', $sortDirection);
+                break;
+            case 'author':
+                $query->join('users', 'articles.author_id', '=', 'users.id')
+                      ->orderBy('users.name', $sortDirection)
+                      ->select('articles.*');
+                break;
+            case 'views':
+                $query->orderBy('views', $sortDirection);
+                break;
+            case 'status':
+                $query->orderBy('is_published', $sortDirection);
+                break;
+            case 'featured':
+                $query->orderBy('is_featured', $sortDirection);
+                break;
+            default:
+                $query->orderBy('created_at', $sortDirection);
+                break;
+        }
+        
+        $articles = $query->paginate(15)
+            ->withQueryString();
+        
+        $parentCategories = Category::whereNull('parent_id')->orderBy('name')->get();
+        $categories = Category::orderBy('name')->get();
+        $authors = \App\Models\User::whereHas('articles')->orderBy('name')->get();
+        $tags = Tag::orderBy('name')->get();
+        
+        return view('admin.articles.index', compact('articles', 'parentCategories', 'categories', 'authors', 'tags'));
     }
     
     /**

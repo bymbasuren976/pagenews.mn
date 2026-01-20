@@ -66,6 +66,7 @@
                     <option value="magazine" {{ old('template') == 'magazine' ? 'selected' : '' }}>Сэтгүүл (Magazine)</option>
                     <option value="grid" {{ old('template') == 'grid' ? 'selected' : '' }}>Grid хэлбэр</option>
                     <option value="health" {{ old('template') == 'health' ? 'selected' : '' }}>Эрүүл мэнд (Health)</option>
+                    <option value="news" {{ old('template') == 'news' ? 'selected' : '' }}>Мэдээ (News)</option>
                 </select>
                 <small style="color: #7f8c8d; font-size: 0.875rem; display: block; margin-top: 0.25rem;">Категорийн хуудасны харагдах байдал</small>
                 
@@ -275,6 +276,49 @@
                                     <div style="background: #e5e5e5; height: 70px; margin-bottom: 8px; border-radius: 3px;"></div>
                                     <div style="height: 12px; background: #333; margin-bottom: 5px; border-radius: 2px;"></div>
                                     <div style="height: 8px; background: #999; width: 80%; border-radius: 2px;"></div>
+                                </div>
+                            </div>
+                        `
+                    },
+                    'news': {
+                        title: 'Мэдээ загвар',
+                        description: 'BBC News стиль - ШУУД мэдээ, том featured зураг, 3 багананы grid бүтэц. Онцлох мэдээнүүдэд тохирсон.',
+                        features: ['ШУУД мэдээ label', '3 багананы layout', 'Том featured зураг', '4 багананы grid доор'],
+                        color: '#bb1919',
+                        layout: `
+                            <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; margin-bottom: 10px;">
+                                <div style="border: 1px solid #ddd; padding: 8px; border-radius: 4px;">
+                                    <div style="background: #bb1919; color: white; padding: 2px 6px; font-size: 9px; margin-bottom: 5px; width: fit-content; font-weight: bold;">● ШУУД</div>
+                                    <div style="height: 10px; background: #333; margin-bottom: 4px; border-radius: 2px;"></div>
+                                    <div style="height: 8px; background: #999; width: 80%; border-radius: 2px;"></div>
+                                </div>
+                                <div style="border: 1px solid #ddd; padding: 8px; border-radius: 4px;">
+                                    <div style="background: #e0e0e0; height: 100px; margin-bottom: 6px; border-radius: 3px;"></div>
+                                    <div style="height: 12px; background: #333; margin-bottom: 4px; border-radius: 2px;"></div>
+                                    <div style="height: 8px; background: #999; width: 90%; border-radius: 2px;"></div>
+                                </div>
+                                <div style="border: 1px solid #ddd; padding: 8px; border-radius: 4px;">
+                                    <div style="background: #e5e5e5; height: 30px; margin-bottom: 4px; border-radius: 3px;"></div>
+                                    <div style="height: 8px; background: #333; margin-bottom: 3px; border-radius: 2px;"></div>
+                                    <div style="height: 6px; background: #999; width: 70%; border-radius: 2px;"></div>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid #e0e0e0; padding-top: 10px;">
+                                <div style="border: 1px solid #ddd; padding: 6px; border-radius: 4px;">
+                                    <div style="background: #e0e0e0; height: 50px; margin-bottom: 4px; border-radius: 3px;"></div>
+                                    <div style="height: 8px; background: #333; border-radius: 2px;"></div>
+                                </div>
+                                <div style="border: 1px solid #ddd; padding: 6px; border-radius: 4px;">
+                                    <div style="background: #e0e0e0; height: 50px; margin-bottom: 4px; border-radius: 3px;"></div>
+                                    <div style="height: 8px; background: #333; border-radius: 2px;"></div>
+                                </div>
+                                <div style="border: 1px solid #ddd; padding: 6px; border-radius: 4px;">
+                                    <div style="background: #e0e0e0; height: 50px; margin-bottom: 4px; border-radius: 3px;"></div>
+                                    <div style="height: 8px; background: #333; border-radius: 2px;"></div>
+                                </div>
+                                <div style="border: 1px solid #ddd; padding: 6px; border-radius: 4px;">
+                                    <div style="background: #e0e0e0; height: 50px; margin-bottom: 4px; border-radius: 3px;"></div>
+                                    <div style="height: 8px; background: #333; border-radius: 2px;"></div>
                                 </div>
                             </div>
                         `

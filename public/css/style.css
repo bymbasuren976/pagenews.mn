@@ -144,7 +144,7 @@ a {
     color: #000000;
     font-weight: 500;
     font-size: 13px;
-    padding: 10px 12px;
+    padding: 14px 14px;
     text-decoration: none;
     transition: background-color 0.2s;
     border-bottom: 4px solid transparent;
@@ -366,6 +366,12 @@ a {
     margin: 10px 0;
     line-height: 1.4;
     color: #000000;
+    transition: color 0.2s ease;
+}
+
+.article-card a:hover .article-title {
+    color: #000000;
+    text-decoration: underline;
 }
 
 .article-excerpt {
@@ -498,11 +504,11 @@ a {
 .footer-links a {
     color: #ffffff;
     font-size: 14px;
-    transition: color 0.3s;
+    transition: all 0.3s;
 }
 
 .footer-links a:hover {
-    color: #bb1919;
+    text-decoration: underline;
 }
 
 .copyright {

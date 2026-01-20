@@ -3,7 +3,7 @@
 @section('title', 'Мэдээ засах - Админ Хэсэг')
 
 @push('styles')
-<script src="https://cdn.tiny.cloud/1/zl0n6rd6p9js00jaej192fcm0fyxzmyc5vwes5fhpjk3fh0q/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.tiny.cloud/1/lhb6b3e9nobs7la43cr3swbnpo73ghkw018pi5xo2itp0p9e/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
 @endpush
 
 @section('content')
@@ -136,6 +136,87 @@
             </div>
         </div>
     </form>
+    
+    <!-- Comments Section -->
+    <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-top: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.5rem; color: #2c3e50; margin: 0;">
+                Сэтгэгдлүүд ({{ $article->comments->count() }})
+            </h2>
+        </div>
+        
+        @if($article->comments->isEmpty())
+            <div style="text-align: center; padding: 3rem; color: #7f8c8d;">
+                <i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p style="margin: 0;">Одоогоор сэтгэгдэл байхгүй байна.</p>
+            </div>
+        @else
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                            <th style="padding: 1rem; text-align: left; font-weight: 600; color: #2c3e50;">Нэр</th>
+                            <th style="padding: 1rem; text-align: left; font-weight: 600; color: #2c3e50;">Сэтгэгдэл</th>
+                            <th style="padding: 1rem; text-align: center; font-weight: 600; color: #2c3e50;">Огноо</th>
+                            <th style="padding: 1rem; text-align: center; font-weight: 600; color: #2c3e50;">Төлөв</th>
+                            <th style="padding: 1rem; text-align: center; font-weight: 600; color: #2c3e50;">Үйлдэл</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($article->comments()->latest()->get() as $comment)
+                        <tr style="border-bottom: 1px solid #dee2e6;">
+                            <td style="padding: 1rem;">
+                                <div style="font-weight: 500; color: #2c3e50;">{{ $comment->name }}</div>
+                                @if($comment->email)
+                                    <div style="font-size: 0.75rem; color: #7f8c8d;">{{ $comment->email }}</div>
+                                @endif
+                            </td>
+                            <td style="padding: 1rem; color: #2c3e50; max-width: 300px;">
+                                {{ Str::limit($comment->comment, 100) }}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; font-size: 0.875rem; color: #7f8c8d;">
+                                {{ $comment->created_at->format('Y-m-d H:i') }}
+                            </td>
+                            <td style="padding: 1rem; text-align: center;">
+                                @if($comment->is_approved)
+                                    <span style="padding: 0.25rem 0.75rem; background: #d4edda; color: #155724; border-radius: 12px; font-size: 0.875rem;">Харагдаж байна</span>
+                                @else
+                                    <span style="padding: 0.25rem 0.75rem; background: #fff3cd; color: #856404; border-radius: 12px; font-size: 0.875rem;">Нуугдсан</span>
+                                @endif
+                            </td>
+                            <td style="padding: 1rem; text-align: center;">
+                                <div style="display: flex; gap: 0.5rem; justify-content: center;">
+                                    @if(Auth::user()->hasPermission('edit_comments'))
+                                    <form action="{{ route('admin.comments.toggle', $comment->id) }}" method="POST" style="display: inline;">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" 
+                                                style="padding: 0.5rem 0.75rem; background: {{ $comment->is_approved ? '#f39c12' : '#27ae60' }}; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.875rem;">
+                                            {{ $comment->is_approved ? 'Нуух' : 'Харуулах' }}
+                                        </button>
+                                    </form>
+                                    @endif
+                                    @if(Auth::user()->hasPermission('delete_comments'))
+                                    <form action="{{ route('admin.comments.destroy', $comment->id) }}" method="POST" 
+                                          onsubmit="return confirm('Энэ сэтгэгдлийг устгахдаа итгэлтэй байна уу?');" 
+                                          style="display: inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" 
+                                                style="padding: 0.5rem 0.75rem; background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.875rem;">
+                                            Устгах
+                                        </button>
+                                    </form>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </div>
 </div>
 
 @push('scripts')
@@ -176,13 +257,95 @@
         selector: 'textarea[name="content"]',
         height: 500,
         menubar: true,
+        branding: false,
+        promotion: false,
         plugins: [
-            'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-            'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-            'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            'anchor', 'autolink', 'charmap', 'codesample', 'emoticons', 'image', 'link', 'lists', 'media', 
+            'searchreplace', 'table', 'visualblocks', 'wordcount', 'code', 'fullscreen', 'preview',
+            'insertdatetime', 'pagebreak', 'nonbreaking', 'directionality', 'visualchars'
         ],
-        toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat | help',
-        content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px }'
+        toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | blockquote hr pagebreak | link image media table | subscript superscript | charmap emoticons | insertdatetime | code fullscreen preview | removeformat',
+        block_formats: 'Paragraph=p; Heading 1=h1; Heading 2=h2; Heading 3=h3; Heading 4=h4; Preformatted=pre',
+        font_size_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt',
+        color_cols: 5,
+        custom_colors: false,
+        color_map: [
+            '#e31e24', 'News Red',
+            '#2c3e50', 'Dark Blue',
+            '#3498db', 'Light Blue',
+            '#27ae60', 'Green',
+            '#f39c12', 'Orange',
+            '#e74c3c', 'Red',
+            '#9b59b6', 'Purple',
+            '#34495e', 'Dark Gray',
+            '#95a5a6', 'Gray',
+            '#000000', 'Black',
+            '#ffffff', 'White'
+        ],
+        image_caption: true,
+        image_advtab: true,
+        content_style: `
+            body { 
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+                font-size: 14px; 
+                line-height: 1.6;
+            }
+            blockquote {
+                position: relative;
+                margin: 2rem 0;
+                padding: 2rem 3rem;
+                background: #f8f9fa;
+                border-left: 4px solid #3498db;
+                font-size: 1.1em;
+                line-height: 1.8;
+                font-style: italic;
+                color: #2c3e50;
+            }
+            blockquote:before {
+                content: '"';
+                font-size: 4em;
+                position: absolute;
+                left: 10px;
+                top: -10px;
+                color: #3498db;
+                font-family: Georgia, serif;
+                opacity: 0.3;
+            }
+            blockquote:after {
+                content: '"';
+                font-size: 4em;
+                position: absolute;
+                right: 10px;
+                bottom: -40px;
+                color: #3498db;
+                font-family: Georgia, serif;
+                opacity: 0.3;
+            }
+            hr {
+                border: none;
+                border-top: 2px solid #e0e0e0;
+                margin: 2rem 0;
+            }
+            img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+                margin: 1.5rem auto;
+            }
+            figure {
+                margin: 2rem 0;
+                text-align: center;
+            }
+            figure img {
+                margin-bottom: 0.5rem;
+            }
+            figcaption {
+                font-size: 0.9em;
+                color: #666;
+                font-style: italic;
+                margin-top: 0.5rem;
+            }
+        `
     });
     
     // Initialize Choices.js for tags

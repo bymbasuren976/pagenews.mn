@@ -3,7 +3,7 @@
 @section('title', 'Шинэ мэдээ нэмэх - Админ Хэсэг')
 
 @push('styles')
-<script src="https://cdn.tiny.cloud/1/zl0n6rd6p9js00jaej192fcm0fyxzmyc5vwes5fhpjk3fh0q/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script src="https://cdn.tiny.cloud/1/lhb6b3e9nobs7la43cr3swbnpo73ghkw018pi5xo2itp0p9e/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
 @endpush
 
 @section('content')
@@ -149,13 +149,95 @@
         selector: 'textarea[name="content"]',
         height: 500,
         menubar: true,
+        branding: false,
+        promotion: false,
         plugins: [
-            'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-            'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-            'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            'anchor', 'autolink', 'charmap', 'codesample', 'emoticons', 'image', 'link', 'lists', 'media', 
+            'searchreplace', 'table', 'visualblocks', 'wordcount', 'code', 'fullscreen', 'preview',
+            'insertdatetime', 'pagebreak', 'nonbreaking', 'directionality', 'visualchars'
         ],
-        toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image | removeformat | help',
-        content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px }'
+        toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | blockquote hr pagebreak | link image media table | subscript superscript | charmap emoticons | insertdatetime | code fullscreen preview | removeformat',
+        block_formats: 'Paragraph=p; Heading 1=h1; Heading 2=h2; Heading 3=h3; Heading 4=h4; Preformatted=pre',
+        font_size_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt',
+        color_cols: 5,
+        custom_colors: false,
+        color_map: [
+            '#e31e24', 'News Red',
+            '#2c3e50', 'Dark Blue',
+            '#3498db', 'Light Blue',
+            '#27ae60', 'Green',
+            '#f39c12', 'Orange',
+            '#e74c3c', 'Red',
+            '#9b59b6', 'Purple',
+            '#34495e', 'Dark Gray',
+            '#95a5a6', 'Gray',
+            '#000000', 'Black',
+            '#ffffff', 'White'
+        ],
+        image_caption: true,
+        image_advtab: true,
+        content_style: `
+            body { 
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+                font-size: 14px; 
+                line-height: 1.6;
+            }
+            blockquote {
+                position: relative;
+                margin: 2rem 0;
+                padding: 2rem 3rem;
+                background: #f8f9fa;
+                border-left: 4px solid #3498db;
+                font-size: 1.1em;
+                line-height: 1.8;
+                font-style: italic;
+                color: #2c3e50;
+            }
+            blockquote:before {
+                content: '"';
+                font-size: 4em;
+                position: absolute;
+                left: 10px;
+                top: -10px;
+                color: #3498db;
+                font-family: Georgia, serif;
+                opacity: 0.3;
+            }
+            blockquote:after {
+                content: '"';
+                font-size: 4em;
+                position: absolute;
+                right: 10px;
+                bottom: -40px;
+                color: #3498db;
+                font-family: Georgia, serif;
+                opacity: 0.3;
+            }
+            hr {
+                border: none;
+                border-top: 2px solid #e0e0e0;
+                margin: 2rem 0;
+            }
+            img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+                margin: 1.5rem auto;
+            }
+            figure {
+                margin: 2rem 0;
+                text-align: center;
+            }
+            figure img {
+                margin-bottom: 0.5rem;
+            }
+            figcaption {
+                font-size: 0.9em;
+                color: #666;
+                font-style: italic;
+                margin-top: 0.5rem;
+            }
+        `
     });
     
     // Initialize Choices.js for tags
